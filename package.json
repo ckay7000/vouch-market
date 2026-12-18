@@ -1,0 +1,28 @@
+{
+  "name": "vouch-market",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Vouch — protected payments for digital trade and commerce on social platforms. One link holds the buyer's money in a CKB Fiber hold invoice until the item is in their hands.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "gateway": "node server/gateway.mjs",
+    "start": "node server/gateway.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:offline": "node scripts/offline-test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

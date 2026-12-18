@@ -1,0 +1,3637 @@
+{
+ "capturedAt": "2026-12-18T10:46:04.797Z",
+ "network": {
+  "name": "CKB Pudge testnet",
+  "currency": "Fibt",
+  "fnnVersion": "0.10.1",
+  "shannonsPerUnit": 100000000,
+  "notionalUsdPerFibt": 100
+ },
+ "nodes": {
+  "payee": {
+   "role": "seller-side invoice issuer (operator-run node in this demo)",
+   "pubkey": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53",
+   "rpc": "http://127.0.0.1:8237"
+  },
+  "payer": {
+   "role": "testnet demo wallet + bond recipient (operator-funded payer node)",
+   "pubkey": "0371a8e875ccb1e37fe3f0d038e4bb2480aa199ad5ba03246fca4a0181b9634392",
+   "rpc": "http://127.0.0.1:8227"
+  }
+ },
+ "channel": {
+  "at": "2026-12-18T10:45:56.644Z",
+  "payee": {
+   "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+   "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+   "state": "ChannelReady",
+   "is_public": true,
+   "enabled": true,
+   "local_balance": 29567000000,
+   "remote_balance": 10433000000,
+   "offered_tlc_balance": 0,
+   "received_tlc_balance": 280000000,
+   "pending_tlcs": 2
+  },
+  "payer": {
+   "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+   "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+   "state": "ChannelReady",
+   "is_public": true,
+   "enabled": true,
+   "local_balance": 10433000000,
+   "remote_balance": 29567000000,
+   "offered_tlc_balance": 280000000,
+   "received_tlc_balance": 0,
+   "pending_tlcs": 2
+  }
+ },
+ "gateway": {
+  "name": "Vouch gateway",
+  "signingAlg": "ECDSA-P256-SHA256",
+  "publicKeySpkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExN8MDklHmKsM5yKsBcs7aZbF4a3aJlGob9jMSM2ibzi2LrmDYIZ37j1O08ySzlbxL8CvtyYDCE3XMS6Q8psFkg==",
+  "shipmentPayloadFormat": "vouch-market:shipment-proof:v1|saleId|dataHash|at"
+ },
+ "protocol": {
+  "holdHashAlgorithm": "sha256",
+  "finalExpiryMinMs": 9600000,
+  "finalExpiryMaxMs": 1209600000,
+  "finalExpiryMarginMs": 600000,
+  "maxDeliveryWindowSeconds": 1209000
+ },
+ "timings": {
+  "settleRpcMs": {
+   "n": 6,
+   "median": 1.7,
+   "min": 1.3,
+   "max": 8.9,
+   "samples": [
+    1.3,
+    1.7,
+    1.5,
+    1.7,
+    8.9,
+    4.2
+   ]
+  },
+  "confirmHandlerMs": {
+   "n": 6,
+   "median": 1.8,
+   "min": 1.4,
+   "max": 9,
+   "samples": [
+    1.4,
+    1.7,
+    1.6,
+    1.8,
+    9,
+    4.8
+   ]
+  },
+  "finalizeMs": {
+   "n": 6,
+   "median": 103.9,
+   "min": 59,
+   "max": 178.9,
+   "samples": [
+    59.2,
+    147.9,
+    59,
+    59.8,
+    162.6,
+    178.9
+   ]
+  },
+  "deadlineToCancelStartMs": {
+   "n": 2,
+   "median": 202.5,
+   "min": 101,
+   "max": 304,
+   "samples": [
+    304,
+    101
+   ]
+  },
+  "cancelToCancelledMs": {
+   "n": 2,
+   "median": 2.4,
+   "min": 1.9,
+   "max": 2.9,
+   "samples": [
+    2.9,
+    1.9
+   ]
+  },
+  "cancelToFailedMs": {
+   "n": 2,
+   "median": 58.5,
+   "min": 57,
+   "max": 60,
+   "samples": [
+    57,
+    60
+   ]
+  },
+  "keysendRpcMs": {
+   "n": 2,
+   "median": 23.6,
+   "min": 15.5,
+   "max": 31.7,
+   "samples": [
+    15.5,
+    31.7
+   ]
+  },
+  "bondPollMs": {
+   "n": 2,
+   "median": 141,
+   "min": 140.2,
+   "max": 141.7,
+   "samples": [
+    140.2,
+    141.7
+   ]
+  },
+  "deadlineToBondSlashedMs": {
+   "n": 2,
+   "median": 637.5,
+   "min": 553,
+   "max": 722,
+   "samples": [
+    722,
+    553
+   ]
+  }
+ },
+ "stats": {
+  "total": 10,
+  "settled": 6,
+  "settledVolumeUsd": 1285,
+  "protectedVolumeUsd": 1685,
+  "held": 0,
+  "shipped": 1,
+  "ghostRefunds": 2,
+  "ghostRefundVolumeUsd": 120,
+  "cancelled": 1,
+  "bondSlashes": 2,
+  "bondSlashedUsd": 12,
+  "disputed": 0
+ },
+ "truth": {
+  "real": [
+   "Hold invoices created with new_invoice({ payment_hash, hash_algorithm: \"sha256\", final_expiry_delta }) on a live FNN v0.10.1 node; final_expiry_delta is set to the delivery window plus a 10-minute margin (FNN bounds 160 min to 14 days)",
+   "Buyer payments over a live Fiber channel on CKB Pudge testnet; Received encumbers funds in the paying channel as a held TLC while seller spendable balance is unchanged",
+   "Settlement only via settle_invoice(payment_hash, preimage) after the buyer reveals R; wrong preimage rejected with Hash mismatch",
+   "Missed delivery deadline cancels the held invoice via cancel_invoice at Received (Cancelled / InvoiceCancelled), returning funds with no reverse payment",
+   "If the service is offline past the invoice final expiry, FNN protocol TLC expiry returns the funds to the payer as a last-resort backstop; on restart the gateway detects the expired hold from the payer payment status and still slashes the bond",
+   "Seller bond is paid via a real keysend from the seller node to the demo payer node, recorded with payment hash and channel balance deltas",
+   "Shipment proofs are ECDSA P-256 signed statements bound to sale, courier, tracking, note and timestamp; verified in the buyer browser",
+   "Buyer handover QR is generated in the browser and opens the buyer confirmation page; buyer secret R lives only in the buyer browser until confirmation"
+  ],
+  "labelled_testnet_aids": [
+   "Fibt is testnet CKB with no real-money value; sale prices use a demo rate of 1 Fibt = $100 test value",
+   "The \"testnet demo wallet\" is an operator-funded Fiber node used so any visitor can try the flow; the raw hold invoice is also shown for payment from any Fiber wallet",
+   "The seller bond keysend goes to the operator-funded demo payer node. If you pay the raw hold invoice from an external wallet, the bond does not follow that wallet (only your TLC capacity returns on expiry)",
+   "Seller/buyer profiles are demo identities; role links have no production authentication",
+   "The seller bond is an operator-backed testnet reserve on the seller node paid via real keysend, not yet a trustless CKB cell script",
+   "The handover QR opens the buyer confirmation page; once the app shell and sale page have been visited they render last-known state offline, but settlement and bond payouts require network connectivity",
+   "Shipping proof is seller-entered and signed by the gateway, not yet verified against a carrier tracking API"
+  ],
+  "not_yet": [
+   "Mainnet USD-stablecoin pricing and licensed fiat on/off-ramp via a PSP",
+   "Production KYC/AML, money-transmission/escrow licensing, and platform partnerships (Facebook Marketplace, Instagram, TikTok, WhatsApp, OLX)",
+   "Dispute arbitration and insurance: a dispute pauses auto-refund; there is no automated resolver or chargeback network yet",
+   "Auto-release if a buyer never confirms after shipment (requires a buyer deposit or attestor design) — currently the buyer must confirm or the seller escalates",
+   "A trustless on-chain CKB bond cell with timelocked slash",
+   "Exactly-once keysend guarantee: FNN keysend has no caller-supplied payment hash; the gateway persists the pending payment hash and does not resend an uncertain keysend, leaving only a tiny crash window between RPC acceptance and that persist",
+   "Carrier tracking API integration and mobile apps"
+  ]
+ },
+ "sales": [
+  {
+   "id": "sal_75a79f14c79b",
+   "seq": 10,
+   "title": "Ghost delivery demo — 20s window, never shipped",
+   "description": "Seller never ships before the deadline. Hold cancels and the bond is keysent.",
+   "category": "Other",
+   "mode": "shipped",
+   "priceUsd": 60,
+   "priceFibt": 0.6,
+   "bond": {
+    "usd": 6,
+    "fibt": 0.06,
+    "status": "slashed",
+    "slash": {
+     "reason": "ghost_delivery",
+     "amountUnits": 0.06,
+     "amountUsd": 6,
+     "paymentHash": "0x830375d4978eeb70ae082729e065f9e99eb4c63ffd8f430a23991d825243df4e",
+     "status": "Success",
+     "feeShannons": 0,
+     "fromPubkey": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53",
+     "toPubkey": "0371a8e875ccb1e37fe3f0d038e4bb2480aa199ad5ba03246fca4a0181b9634392",
+     "at": "2026-12-18T10:35:44.260Z",
+     "node": "payee (seller node keysend)"
+    },
+    "attempts": 1,
+    "pendingPaymentHash": null,
+    "attemptsError": null
+   },
+   "seller": {
+    "name": "Vouch testnet demo seller",
+    "handle": "vouch_demo",
+    "city": "Lagos, Nigeria",
+    "initials": "VT",
+    "color": "#3d4f1f"
+   },
+   "buyer": {
+    "name": "Vouch testnet demo buyer"
+   },
+   "status": "failed",
+   "createdAt": 1797590123544,
+   "paymentHash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69",
+   "invoiceAddress": "fibt600000001pq07szqc6mqqzg7dwfhddwlpqksn0c27xxtt8f757f8qsuqc4wsxka03ms90ymsherqk3zt8373kpgzut0hf2280g2rf8999yxutl2ngee64jznzsgtyyxzl3gyaxtrtl2clpt48d2d6dr43vgma8tjdxrpdyhtgeqwpy3y67eaqcru43l7quhqr4smqzc7qe9gw5dvm5tnsw67pg78ypevcsy3rf24aqhvqlltwls9jklzpwgr8v7x7ulk6jnuv6rtkyzqgm53h9rm8peutr8xzeeku820u42m69jg3x9q27hxrpc5wqtl0rwjs5ld8qruk33wnsyvwnrxwvpj88j0n7rg6klnnl00ju3dr3ujpgenjegkw8r4jvm2f4ddv6dmjvenq0lsjyr38cr8ehyl3a4g3k4ylys08c93thrxmqgk725zyzq0x5c62er8gqnel3s6",
+   "invoiceStatus": "Cancelled",
+   "invoiceFinalStatus": "Cancelled",
+   "deliveryWindowSeconds": 20,
+   "finalExpiryDeltaMs": 9600000,
+   "deadlineAt": 1797590143708,
+   "heldAt": 1797590123708,
+   "shippedAt": null,
+   "settledAt": null,
+   "cancelledAt": null,
+   "failedAt": 1797590143818,
+   "cancelReason": "ghost_delivery",
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69",
+    "status": "Failed",
+    "startedAt": "2026-12-18T10:35:23.653Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "failedError": "InvoiceCancelled"
+   },
+   "shipment": null,
+   "shipmentProof": null,
+   "revealedPreimage": null,
+   "paymentFinalChecked": false,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T10:35:23.544Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_75a79f14c79b",
+       "title": "Ghost delivery demo — 20s window, never shipped",
+       "priceUsd": 60,
+       "priceFibt": 0.6,
+       "mode": "shipped",
+       "deliveryWindowSeconds": 20,
+       "finalExpiryDeltaMs": 9600000,
+       "bondUsd": 6,
+       "bondFibt": 0.06
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:23.597Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x3938700",
+       "currency": "Fibt",
+       "description": "Vouch · Ghost delivery demo — 20s window, never shipped · sal_75a79f14c79b",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0x927c00",
+       "payment_hash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69",
+       "invoice_address_prefix": "fibt600000001pq07szqc6mqqzg7dwfhddwl…",
+       "attrs": [
+        {
+         "description": "Vouch · Ghost delivery demo — 20s window, never shipped · sal_75a79f14c79b"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:23.653Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt600000001pq07szqc6mqqzg7dwfhddwl…"
+      },
+      "result": {
+       "payment_hash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:23.708Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:43.816Z",
+      "node": "payee",
+      "method": "cancel_invoice",
+      "params": {
+       "payment_hash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69",
+       "reason": "ghost_delivery"
+      },
+      "result": {
+       "ok": true,
+       "result": {
+        "invoice_address": "fibt600000001pq07szqc6mqqzg7dwfhddwlpqksn0c27xxtt8f757f8qsuqc4wsxka03ms90ymsherqk3zt8373kpgzut0hf2280g2rf8999yxutl2ngee64jznzsgtyyxzl3gyaxtrtl2clpt48d2d6dr43vgma8tjdxrpdyhtgeqwpy3y67eaqcru43l7quhqr4smqzc7qe9gw5dvm5tnsw67pg78ypevcsy3rf24aqhvqlltwls9jklzpwgr8v7x7ulk6jnuv6rtkyzqgm53h9rm8peutr8xzeeku820u42m69jg3x9q27hxrpc5wqtl0rwjs5ld8qruk33wnsyvwnrxwvpj88j0n7rg6klnnl00ju3dr3ujpgenjegkw8r4jvm2f4ddv6dmjvenq0lsjyr38cr8ehyl3a4g3k4ylys08c93thrxmqgk725zyzq0x5c62er8gqnel3s6",
+        "invoice": {
+         "currency": "Fibt",
+         "amount": "0x3938700",
+         "signature": "03081a161f13131f0f0f121c110d03111c1201081913121908160e070315120c1b0a09150d0d0c1a0d1b120c1913000f1f1012040311071803071917041f111d1508111615041f04100f071805110b1703061b0008161e0a14020402000f0614181a0a1903070800",
+         "data": {
+          "timestamp": "0x1a288b8844b",
+          "payment_hash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69",
+          "attrs": [
+           {
+            "description": "Vouch · Ghost delivery demo — 20s window, never shipped · sal_75a79f14c79b"
+           },
+           {
+            "expiry_time": "0x93a80"
+           },
+           {
+            "final_htlc_minimum_expiry_delta": "0x927c00"
+           },
+           {
+            "hash_algorithm": "sha256"
+           },
+           {
+            "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+           }
+          ]
+         }
+        },
+        "status": "Cancelled"
+       }
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:43.818Z",
+      "node": "payee",
+      "method": "get_invoice(after cancel)",
+      "params": {
+       "payment_hash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69"
+      },
+      "result": {
+       "status": "Cancelled"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:43.878Z",
+      "node": "payer",
+      "method": "get_payment(after cancel)",
+      "params": {
+       "payment_hash": "0xc9b4dbc024bd894e1a81cb36be55e187ca528c990f2c26d42f26ff3d5d101b69"
+      },
+      "result": {
+       "status": "Failed",
+       "failed_error": "InvoiceCancelled"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:43.985Z",
+      "node": "payee",
+      "method": "send_payment(keysend bond)",
+      "params": {
+       "target_pubkey": "0371a8e875ccb1e37fe3f0d038e4bb2480aa199ad5ba03246fca4a0181b9634392",
+       "amount": "0x5b8d80",
+       "keysend": true,
+       "reason": "ghost_delivery"
+      },
+      "result": {
+       "payment_hash": "0x830375d4978eeb70ae082729e065f9e99eb4c63ffd8f430a23991d825243df4e",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:44.128Z",
+      "node": "payee",
+      "method": "get_payment(bond)",
+      "params": {
+       "payment_hash": "0x830375d4978eeb70ae082729e065f9e99eb4c63ffd8f430a23991d825243df4e"
+      },
+      "result": {
+       "status": "Success",
+       "fee": "0x0",
+       "failed_error": null
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T10:35:23.548Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 29198000000,
+       "remote_balance": 10802000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 280000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 10802000000,
+       "remote_balance": 29198000000,
+       "offered_tlc_balance": 280000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T10:35:23.599Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 29198000000,
+       "remote_balance": 10802000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 280000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 10802000000,
+       "remote_balance": 29198000000,
+       "offered_tlc_balance": 280000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T10:35:23.717Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 29198000000,
+       "remote_balance": 10802000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 340000000,
+       "pending_tlcs": 2
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 10802000000,
+       "remote_balance": 29198000000,
+       "offered_tlc_balance": 340000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 2
+      }
+     },
+     {
+      "label": "cancelled by expiry (ghost delivery)",
+      "at": "2026-12-18T10:35:43.951Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 29198000000,
+       "remote_balance": 10802000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 280000000,
+       "pending_tlcs": 2
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 10802000000,
+       "remote_balance": 29198000000,
+       "offered_tlc_balance": 280000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 2
+      }
+     },
+     {
+      "label": "bond slashed (ghost delivery)",
+      "at": "2026-12-18T10:35:44.259Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 29192000000,
+       "remote_balance": 10808000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 280000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 10808000000,
+       "remote_balance": 29192000000,
+       "offered_tlc_balance": 280000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 72.2,
+    "deadlineToCancelStartMs": 101,
+    "cancelRpcMs": 6.5,
+    "cancelToCancelledMs": 1.9,
+    "cancelToFailedMs": 60,
+    "keysendRpcMs": 31.7,
+    "bondPollMs": 141.7,
+    "slashMs": 306.8,
+    "deadlineToBondSlashedMs": 553
+   },
+   "refundMechanism": "cancel_invoice",
+   "statusLabel": "Refunded · bond paid",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_75a79f14c79b",
+    "seller": "#/sale/sal_75a79f14c79b/seller",
+    "handoverQr": "#/sale/sal_75a79f14c79b?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": true
+   }
+  },
+  {
+   "id": "sal_5534d9075e33",
+   "seq": 9,
+   "title": "Canon EOS M50 camera + kit lens",
+   "description": "Excellent condition, boxed with charger and 15–45mm lens. Insured shipping.",
+   "category": "Electronics",
+   "mode": "shipped",
+   "priceUsd": 280,
+   "priceFibt": 2.8,
+   "bond": {
+    "usd": 28,
+    "fibt": 0.28,
+    "status": "active",
+    "slash": null,
+    "attempts": 0
+   },
+   "seller": {
+    "name": "Ade Balogun",
+    "handle": "ade_sneakers",
+    "city": "Lagos, Nigeria",
+    "initials": "AB",
+    "color": "#5b1f47"
+   },
+   "buyer": {
+    "name": "Chidi"
+   },
+   "status": "settled",
+   "createdAt": 1797590098157,
+   "paymentHash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933",
+   "invoiceAddress": "fibt2800000001p7y80zr6unjgfw0pnm6vk2xdfmfckuet75w47dstx72cq3f5knnftl8q0ha84x3rc5lz8a953n4yec0u8ad97gj04c8e43mnns04spjfsenjd3jwe90vnrxn2luyvp5cruze7w9xp544najh0lc38mtdpxm2znh4e8zjz6kh9rzupsd29qw0pyjtjegcy4wj6x3hz2aw4tv6f9n30n9h7y3v59zeq4gfm8mgjtuuw2e0r9v20j68srfa4h5sqrfq6s8k5dawcx37j46mcxszv5rcxvswz4grvnhcwl0gdx3elxdhvqmcynhyfe7kyq9sfu89y6znwytlvuzwpr6tsxuucunx4mx0h3jq35nmfvumr6qqp84tdxyvgykzzcx20vmh29z3ghweyu6e7mmjrf8eq4s8cu5msqz0qp5sxatd",
+   "invoiceStatus": "Paid",
+   "invoiceFinalStatus": "Paid",
+   "deliveryWindowSeconds": 172800,
+   "finalExpiryDeltaMs": 173400000,
+   "deadlineAt": 1797762898353,
+   "heldAt": 1797590098353,
+   "shippedAt": 1797590108366,
+   "settledAt": 1797590119580,
+   "cancelledAt": null,
+   "failedAt": null,
+   "cancelReason": null,
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933",
+    "status": "Success",
+    "startedAt": "2026-12-18T10:34:58.300Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "preimage": "0x77e69d269888ec8d4dcd5fb1faba3a2ca2256dfc78209d58241c8ac42b3b8310",
+    "feeShannons": 0
+   },
+   "shipment": {
+    "courier": "DHL Express",
+    "tracking": "JD0146000034891234",
+    "note": "Handed to courier in original box, sealed",
+    "shippedAt": "2026-12-18T10:35:08.366Z"
+   },
+   "shipmentProof": {
+    "alg": "ECDSA-P256-SHA256",
+    "payload": "vouch-market:shipment-proof:v1|sal_5534d9075e33|0x60dfe22e6d5ece26e6ca6fac5ef6fb615918ef2f8854fc1766a66bd3e571de98|2026-12-18T10:35:08.366Z",
+    "signature": "IVdifotoKzqSmmxO32r0l/v7vsied1L2n9pJNslUN7o5aOS5iUWRVUv/BPEGJkAo2ELOzrexBTOKsMSyXHUBqA==",
+    "publicKeySpkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExN8MDklHmKsM5yKsBcs7aZbF4a3aJlGob9jMSM2ibzi2LrmDYIZ37j1O08ySzlbxL8CvtyYDCE3XMS6Q8psFkg==",
+    "dataHash": "0x60dfe22e6d5ece26e6ca6fac5ef6fb615918ef2f8854fc1766a66bd3e571de98",
+    "data": {
+     "courier": "DHL Express",
+     "tracking": "JD0146000034891234",
+     "note": "Handed to courier in original box, sealed",
+     "shippedAt": "2026-12-18T10:35:08.366Z"
+    },
+    "at": "2026-12-18T10:35:08.366Z"
+   },
+   "revealedPreimage": "0x77e69d269888ec8d4dcd5fb1faba3a2ca2256dfc78209d58241c8ac42b3b8310",
+   "paymentFinalChecked": true,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T10:34:58.157Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_5534d9075e33",
+       "title": "Canon EOS M50 camera + kit lens",
+       "priceUsd": 280,
+       "priceFibt": 2.8,
+       "mode": "shipped",
+       "deliveryWindowSeconds": 172800,
+       "finalExpiryDeltaMs": 173400000,
+       "bondUsd": 28,
+       "bondFibt": 0.28
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T10:34:58.218Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x10b07600",
+       "currency": "Fibt",
+       "description": "Vouch · Canon EOS M50 camera + kit lens · sal_5534d9075e33",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0xa55dfc0",
+       "payment_hash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933",
+       "invoice_address_prefix": "fibt2800000001p7y80zr6unjgfw0pnm6vk2…",
+       "attrs": [
+        {
+         "description": "Vouch · Canon EOS M50 camera + kit lens · sal_5534d9075e33"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0xa55dfc0"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T10:34:58.300Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt2800000001p7y80zr6unjgfw0pnm6vk2…"
+      },
+      "result": {
+       "payment_hash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T10:34:58.353Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:08.366Z",
+      "node": "gateway",
+      "method": "sign_shipment_proof",
+      "params": {
+       "saleId": "sal_5534d9075e33",
+       "courier": "DHL Express",
+       "tracking": "JD0146000034891234",
+       "dataHash": "0x60dfe22e6d5ece26e6ca6fac5ef6fb615918ef2f8854fc1766a66bd3e571de98",
+       "at": "2026-12-18T10:35:08.366Z"
+      },
+      "result": {
+       "signature_prefix": "IVdifotoKzqSmmxO32r0l/v7…",
+       "alg": "ECDSA-P256-SHA256"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:19.580Z",
+      "node": "payee",
+      "method": "settle_invoice",
+      "params": {
+       "payment_hash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933",
+       "payment_preimage": "0x77e69d269888ec8d4dcd5fb1faba3a2ca2256dfc78209d58241c8ac42b3b8310"
+      },
+      "result": {
+       "ok": true,
+       "result": {}
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:19.753Z",
+      "node": "payee",
+      "method": "get_invoice(settled)",
+      "params": {
+       "payment_hash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933"
+      },
+      "result": {
+       "status": "Paid"
+      }
+     },
+     {
+      "at": "2026-12-18T10:35:19.753Z",
+      "node": "payer",
+      "method": "get_payment(settled)",
+      "params": {
+       "payment_hash": "0x181c6987719a9c866179dc7b4b77e23d30a4318882e1c83bacc4ebb612384933"
+      },
+      "result": {
+       "status": "Success",
+       "preimage": "0x77e69d269888ec8d4dcd5fb1faba3a2ca2256dfc78209d58241c8ac42b3b8310"
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T10:34:58.160Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28918000000,
+       "remote_balance": 11082000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 280000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11082000000,
+       "remote_balance": 28918000000,
+       "offered_tlc_balance": 280000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T10:34:58.223Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28918000000,
+       "remote_balance": 11082000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 280000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11082000000,
+       "remote_balance": 28918000000,
+       "offered_tlc_balance": 280000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T10:34:58.357Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28918000000,
+       "remote_balance": 11082000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 560000000,
+       "pending_tlcs": 2
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11082000000,
+       "remote_balance": 28918000000,
+       "offered_tlc_balance": 560000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 2
+      }
+     },
+     {
+      "label": "settled (Paid — seller paid on buyer confirmation)",
+      "at": "2026-12-18T10:35:19.762Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 29198000000,
+       "remote_balance": 10802000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 280000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 10802000000,
+       "remote_balance": 29198000000,
+       "offered_tlc_balance": 280000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 90,
+    "settleRpcMs": 4.2,
+    "confirmHandlerMs": 4.8,
+    "paymentFinalAt": 1797590119762,
+    "finalizeMs": 178.9
+   },
+   "statusLabel": "Paid · completed",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_5534d9075e33",
+    "seller": "#/sale/sal_5534d9075e33/seller",
+    "handoverQr": "#/sale/sal_5534d9075e33?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": false
+   }
+  },
+  {
+   "id": "sal_7ee9e08e556e",
+   "seq": 8,
+   "title": "Canon EOS M50 camera + kit lens",
+   "description": "Excellent condition, boxed with charger and 15–45mm lens. Insured shipping.",
+   "category": "Electronics",
+   "mode": "shipped",
+   "priceUsd": 280,
+   "priceFibt": 2.8,
+   "bond": {
+    "usd": 28,
+    "fibt": 0.28,
+    "status": "active",
+    "slash": null,
+    "attempts": 0
+   },
+   "seller": {
+    "name": "Ade Balogun",
+    "handle": "ade_sneakers",
+    "city": "Lagos, Nigeria",
+    "initials": "AB",
+    "color": "#394f8a"
+   },
+   "buyer": {
+    "name": "Chidi"
+   },
+   "status": "shipped",
+   "createdAt": 1797589974706,
+   "paymentHash": "0x18a1f3a216f9374934927b2ca9bef3c489a3b5b48b70520f3cc8dbd6e3117bc9",
+   "invoiceAddress": "fibt2800000001p7y80zr6unjgfw0pnm6vhzknxt2xdm9fnwjaw0qt20tf8t0cw0c8rn72y8kutd6c5xpd7kchkke2x9kvaj4xp5wq37e47elwcgzzfztdt6s96p2s8ccmgk6k4u92cn8xnglyr6pg2l9wd9u07y45s7c2yjyuftvsmfn6g86jaa7s23fnnexs20veuqk7rvllp6rdk26x6f4yyp9l87dp4nhhv6lw5txptwzu5vcwuksvpq8xvn22kxh6stp9wnhdxa5hksytdzkvjda8ex80xg8mtlfl0h5fdrhvudga4500vqw07cefksv7ctdeevnftmu99wnmvnqg973qw6kvvvmu8wzp4p7l9kp4x78qmswufpvtw4lz7pa75wt47dwfgj250u5zja5jk4zz6jxm5nljlhd80pe7ct3lspnerhyj",
+   "invoiceStatus": "Received",
+   "invoiceFinalStatus": null,
+   "deliveryWindowSeconds": 172800,
+   "finalExpiryDeltaMs": 173400000,
+   "deadlineAt": 1797762774988,
+   "heldAt": 1797589974988,
+   "shippedAt": 1797589984135,
+   "settledAt": null,
+   "cancelledAt": null,
+   "failedAt": null,
+   "cancelReason": null,
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0x18a1f3a216f9374934927b2ca9bef3c489a3b5b48b70520f3cc8dbd6e3117bc9",
+    "status": "Created",
+    "startedAt": "2026-12-18T10:32:54.847Z",
+    "label": "testnet demo wallet (operator-funded node)"
+   },
+   "shipment": {
+    "courier": "DHL Express",
+    "tracking": "JD0146000034891234",
+    "note": "Handed to courier in original box, sealed",
+    "shippedAt": "2026-12-18T10:33:04.119Z"
+   },
+   "shipmentProof": {
+    "alg": "ECDSA-P256-SHA256",
+    "payload": "vouch-market:shipment-proof:v1|sal_7ee9e08e556e|0xbcf2b1b8285278d44d41171deab6266d20a4276151e25e504c331bb56304a257|2026-12-18T10:33:04.119Z",
+    "signature": "UYmGkyGDEW0hypv6UM7dRIEFu1OM0NWuvXEs8S4lBFhcTHDjUY6plk8t+9TahJey8QTXCp5QLuKQWJqTt1HRSA==",
+    "publicKeySpkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExN8MDklHmKsM5yKsBcs7aZbF4a3aJlGob9jMSM2ibzi2LrmDYIZ37j1O08ySzlbxL8CvtyYDCE3XMS6Q8psFkg==",
+    "dataHash": "0xbcf2b1b8285278d44d41171deab6266d20a4276151e25e504c331bb56304a257",
+    "data": {
+     "courier": "DHL Express",
+     "tracking": "JD0146000034891234",
+     "note": "Handed to courier in original box, sealed",
+     "shippedAt": "2026-12-18T10:33:04.119Z"
+    },
+    "at": "2026-12-18T10:33:04.119Z"
+   },
+   "revealedPreimage": null,
+   "paymentFinalChecked": false,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T10:32:54.706Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_7ee9e08e556e",
+       "title": "Canon EOS M50 camera + kit lens",
+       "priceUsd": 280,
+       "priceFibt": 2.8,
+       "mode": "shipped",
+       "deliveryWindowSeconds": 172800,
+       "finalExpiryDeltaMs": 173400000,
+       "bondUsd": 28,
+       "bondFibt": 0.28
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:54.775Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x10b07600",
+       "currency": "Fibt",
+       "description": "Vouch · Canon EOS M50 camera + kit lens · sal_7ee9e08e556e",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0xa55dfc0",
+       "payment_hash": "0x18a1f3a216f9374934927b2ca9bef3c489a3b5b48b70520f3cc8dbd6e3117bc9",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0x18a1f3a216f9374934927b2ca9bef3c489a3b5b48b70520f3cc8dbd6e3117bc9",
+       "invoice_address_prefix": "fibt2800000001p7y80zr6unjgfw0pnm6vhz…",
+       "attrs": [
+        {
+         "description": "Vouch · Canon EOS M50 camera + kit lens · sal_7ee9e08e556e"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0xa55dfc0"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:54.847Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt2800000001p7y80zr6unjgfw0pnm6vhz…"
+      },
+      "result": {
+       "payment_hash": "0x18a1f3a216f9374934927b2ca9bef3c489a3b5b48b70520f3cc8dbd6e3117bc9",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:54.988Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0x18a1f3a216f9374934927b2ca9bef3c489a3b5b48b70520f3cc8dbd6e3117bc9"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T10:33:04.135Z",
+      "node": "gateway",
+      "method": "sign_shipment_proof",
+      "params": {
+       "saleId": "sal_7ee9e08e556e",
+       "courier": "DHL Express",
+       "tracking": "JD0146000034891234",
+       "dataHash": "0xbcf2b1b8285278d44d41171deab6266d20a4276151e25e504c331bb56304a257",
+       "at": "2026-12-18T10:33:04.119Z"
+      },
+      "result": {
+       "signature_prefix": "UYmGkyGDEW0hypv6UM7dRIEF…",
+       "alg": "ECDSA-P256-SHA256"
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T10:32:54.710Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28918000000,
+       "remote_balance": 11082000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11082000000,
+       "remote_balance": 28918000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T10:32:54.780Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28918000000,
+       "remote_balance": 11082000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11082000000,
+       "remote_balance": 28918000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T10:32:54.991Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28918000000,
+       "remote_balance": 11082000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 280000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11082000000,
+       "remote_balance": 28918000000,
+       "offered_tlc_balance": 280000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 166.6
+   },
+   "statusLabel": "Shipped · awaiting confirmation",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_7ee9e08e556e",
+    "seller": "#/sale/sal_7ee9e08e556e/seller",
+    "handoverQr": "#/sale/sal_7ee9e08e556e?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": true,
+    "canCancel": false,
+    "canDispute": true,
+    "canSettle": false,
+    "bondSlashed": false
+   }
+  },
+  {
+   "id": "sal_6cf9c3ac621c",
+   "seq": 7,
+   "title": "Nintendo Switch OLED — boxed, complete",
+   "description": "Boxed with dock, Joy-Cons and cables. Meet at Yaba or Ikeja City Mall.",
+   "category": "Electronics",
+   "mode": "meetup",
+   "priceUsd": 150,
+   "priceFibt": 1.5,
+   "bond": {
+    "usd": 15,
+    "fibt": 0.15,
+    "status": "active",
+    "slash": null,
+    "attempts": 0
+   },
+   "seller": {
+    "name": "Ade Balogun",
+    "handle": "ade_sneakers",
+    "city": "Lagos, Nigeria",
+    "initials": "AB",
+    "color": "#7a3b1d"
+   },
+   "buyer": {
+    "name": "Kemi"
+   },
+   "status": "settled",
+   "createdAt": 1797589936157,
+   "paymentHash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c",
+   "invoiceAddress": "fibt1500000001plgzl5pn9jwgfw0pmm6vk9dhnp5fyvdk9xehess5ng5d43vwtnd0tlxddmv39ld5qzvq704da8arez6a6zakma8qr4cv0wpq2lqwnuj70dt7rxq523n8a8d3dm5s522edcsfgwx473aw7cqv8u3snhtahqm4zymzezz4470rezsuhvc3jlvt0g4sjk84er5gvgx0en7em2a5n6yzq7ag6yjup262msxsakz4q9zfugjp6v0evc2c9yw27jz6k30j82hsflzj8ay4znyvql2a3ckgqluwylhexls3d5qxj2j6z8nyfnjvlq95u8sd5t6pyrzw8mtxqjdd5pjraj893uzuevg3tyql52dxsman9qyz8dzr0xalr5qpn2h730u6qq59zajvuuwj0hh4nsev5h9xlxhqgh0u9mmg3yxlyks548gqpulc39a",
+   "invoiceStatus": "Paid",
+   "invoiceFinalStatus": "Paid",
+   "deliveryWindowSeconds": 120,
+   "finalExpiryDeltaMs": 9600000,
+   "deadlineAt": 1797590070216,
+   "heldAt": 1797589950216,
+   "shippedAt": null,
+   "settledAt": 1797589969324,
+   "cancelledAt": null,
+   "failedAt": null,
+   "cancelReason": null,
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c",
+    "status": "Success",
+    "startedAt": "2026-12-18T10:32:30.069Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "preimage": "0x33bd6bcd7b26486f1f778c943634bd6e493ea983954400d1010ba0c0a563dff7",
+    "feeShannons": 0
+   },
+   "shipment": null,
+   "shipmentProof": null,
+   "revealedPreimage": "0x33bd6bcd7b26486f1f778c943634bd6e493ea983954400d1010ba0c0a563dff7",
+   "paymentFinalChecked": true,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T10:32:16.157Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_6cf9c3ac621c",
+       "title": "Nintendo Switch OLED — boxed, complete",
+       "priceUsd": 150,
+       "priceFibt": 1.5,
+       "mode": "meetup",
+       "deliveryWindowSeconds": 120,
+       "finalExpiryDeltaMs": 9600000,
+       "bondUsd": 15,
+       "bondFibt": 0.15
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:24.847Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x8f0d180",
+       "currency": "Fibt",
+       "description": "Vouch · Nintendo Switch OLED — boxed, complete · sal_6cf9c3ac621c",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0x927c00",
+       "payment_hash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c",
+       "invoice_address_prefix": "fibt1500000001plgzl5pn9jwgfw0pmm6vk9…",
+       "attrs": [
+        {
+         "description": "Vouch · Nintendo Switch OLED — boxed, complete · sal_6cf9c3ac621c"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:30.069Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt1500000001plgzl5pn9jwgfw0pmm6vk9…"
+      },
+      "result": {
+       "payment_hash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:30.216Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:49.324Z",
+      "node": "payee",
+      "method": "settle_invoice",
+      "params": {
+       "payment_hash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c",
+       "payment_preimage": "0x33bd6bcd7b26486f1f778c943634bd6e493ea983954400d1010ba0c0a563dff7"
+      },
+      "result": {
+       "ok": true,
+       "result": {}
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:49.481Z",
+      "node": "payee",
+      "method": "get_invoice(settled)",
+      "params": {
+       "payment_hash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c"
+      },
+      "result": {
+       "status": "Paid"
+      }
+     },
+     {
+      "at": "2026-12-18T10:32:49.481Z",
+      "node": "payer",
+      "method": "get_payment(settled)",
+      "params": {
+       "payment_hash": "0x3e74a75134c8aa3db96ac28ddada03c5dc8a8b9fe3dafc946a6f5e5109b73f8c"
+      },
+      "result": {
+       "status": "Success",
+       "preimage": "0x33bd6bcd7b26486f1f778c943634bd6e493ea983954400d1010ba0c0a563dff7"
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T10:32:16.164Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28768000000,
+       "remote_balance": 11232000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11232000000,
+       "remote_balance": 28768000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T10:32:24.853Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28768000000,
+       "remote_balance": 11232000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11232000000,
+       "remote_balance": 28768000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T10:32:30.221Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28768000000,
+       "remote_balance": 11232000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 150000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11232000000,
+       "remote_balance": 28768000000,
+       "offered_tlc_balance": 150000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "settled (Paid — seller paid on buyer confirmation)",
+      "at": "2026-12-18T10:32:49.494Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 28918000000,
+       "remote_balance": 11082000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 11082000000,
+       "remote_balance": 28918000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 174,
+    "settleRpcMs": 8.9,
+    "confirmHandlerMs": 9,
+    "paymentFinalAt": 1797589969494,
+    "finalizeMs": 162.6
+   },
+   "statusLabel": "Paid · completed",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_6cf9c3ac621c",
+    "seller": "#/sale/sal_6cf9c3ac621c/seller",
+    "handoverQr": "#/sale/sal_6cf9c3ac621c?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": false
+   }
+  },
+  {
+   "id": "sal_c52ffe7338f6",
+   "seq": 6,
+   "title": "Ghost delivery demo — 20s window, never shipped",
+   "description": "Seller never marks shipped before the 20-second deadline. Hold cancels itself and the bond pays the buyer.",
+   "category": "Other",
+   "mode": "shipped",
+   "priceUsd": 60,
+   "priceFibt": 0.6,
+   "bond": {
+    "usd": 6,
+    "fibt": 0.06,
+    "status": "slashed",
+    "slash": {
+     "reason": "ghost_delivery",
+     "amountUnits": 0.06,
+     "amountUsd": 6,
+     "paymentHash": "0x735b57c35383d78bdcf9454b2c69490785873ab05380a8db8b688ae150e1ca00",
+     "status": "Success",
+     "feeShannons": 0,
+     "fromPubkey": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53",
+     "toPubkey": "0371a8e875ccb1e37fe3f0d038e4bb2480aa199ad5ba03246fca4a0181b9634392",
+     "at": "2026-12-18T09:42:25.141Z",
+     "node": "payee (seller node keysend)"
+    },
+    "attempts": 1,
+    "pendingPaymentHash": null,
+    "attemptsError": null
+   },
+   "seller": {
+    "name": "Vouch testnet demo seller",
+    "handle": "vouch_demo",
+    "city": "Lagos, Nigeria",
+    "initials": "VT",
+    "color": "#1f5b4f"
+   },
+   "buyer": {
+    "name": "Vouch testnet demo buyer"
+   },
+   "status": "failed",
+   "createdAt": 1797586924259,
+   "paymentHash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf",
+   "invoiceAddress": "fibt600000001pq07szqc6mqqzg7dwfhddsnyddch6u35m7ckszyz3quyd0a6wc4j29xvqawuhgxq6u3erslkcp4qunu83jh8l6urcsl6mgw6kgq4fhyq76h76uv5z7j5xshdj6hx9has84hzcfhym9hrn4fdk2vuf6pskhtks57v2fhrjkd2wjtw94v8zhwxqffnlrpma9wrr8uazlfun35n5k420wxrjw39s74z54px4lsnz9as33p25888k5l3eu6uf5u2tlytkh6pc8w3mmsek73e3k5v275xsmr9900chnuclnrgjnvvnr68t7dexxmldt0jjrpw7hr028ujn2vym0wg5wxencsqym0wlqe78e73l3suptwyluy5p8u0j02a3j907c66khvu32qwqamqy0pfzqy5wv6y7vav688dc3y9t0z7p3lrc0kdwrlr2xh57nuckgspqhynz7",
+   "invoiceStatus": "Cancelled",
+   "invoiceFinalStatus": "Cancelled",
+   "deliveryWindowSeconds": 20,
+   "finalExpiryDeltaMs": 9600000,
+   "deadlineAt": 1797586944420,
+   "heldAt": 1797586924420,
+   "shippedAt": null,
+   "settledAt": null,
+   "cancelledAt": null,
+   "failedAt": 1797586944729,
+   "cancelReason": "ghost_delivery",
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf",
+    "status": "Failed",
+    "startedAt": "2026-12-18T09:42:04.278Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "failedError": "InvoiceCancelled"
+   },
+   "shipment": null,
+   "shipmentProof": null,
+   "revealedPreimage": null,
+   "paymentFinalChecked": false,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T09:42:04.259Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_c52ffe7338f6",
+       "title": "Ghost delivery demo — 20s window, never shipped",
+       "priceUsd": 60,
+       "priceFibt": 0.6,
+       "mode": "shipped",
+       "deliveryWindowSeconds": 20,
+       "finalExpiryDeltaMs": 9600000,
+       "bondUsd": 6,
+       "bondFibt": 0.06
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:04.268Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x3938700",
+       "currency": "Fibt",
+       "description": "Vouch · Ghost delivery demo — 20s window, never shipped · sal_c52ffe7338f6",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0x927c00",
+       "payment_hash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf",
+       "invoice_address_prefix": "fibt600000001pq07szqc6mqqzg7dwfhddsn…",
+       "attrs": [
+        {
+         "description": "Vouch · Ghost delivery demo — 20s window, never shipped · sal_c52ffe7338f6"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:04.278Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt600000001pq07szqc6mqqzg7dwfhddsn…"
+      },
+      "result": {
+       "payment_hash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:04.420Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:24.726Z",
+      "node": "payee",
+      "method": "cancel_invoice",
+      "params": {
+       "payment_hash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf",
+       "reason": "ghost_delivery"
+      },
+      "result": {
+       "ok": true,
+       "result": {
+        "invoice_address": "fibt600000001pq07szqc6mqqzg7dwfhddsnyddch6u35m7ckszyz3quyd0a6wc4j29xvqawuhgxq6u3erslkcp4qunu83jh8l6urcsl6mgw6kgq4fhyq76h76uv5z7j5xshdj6hx9has84hzcfhym9hrn4fdk2vuf6pskhtks57v2fhrjkd2wjtw94v8zhwxqffnlrpma9wrr8uazlfun35n5k420wxrjw39s74z54px4lsnz9as33p25888k5l3eu6uf5u2tlytkh6pc8w3mmsek73e3k5v275xsmr9900chnuclnrgjnvvnr68t7dexxmldt0jjrpw7hr028ujn2vym0wg5wxencsqym0wlqe78e73l3suptwyluy5p8u0j02a3j907c66khvu32qwqamqy0pfzqy5wv6y7vav688dc3y9t0z7p3lrc0kdwrlr2xh57nuckgspqhynz7",
+        "invoice": {
+         "currency": "Fibt",
+         "amount": "0x3938700",
+         "signature": "041b0f0e1f00191e07191e111f11101c010b0e041f1c041401071c0f120f0a1d1112050f1e181a1a16170c1c110a000e001d1b00040f0109020004140e0c1a041e0c1d0c1a07070d181104050b0f021e01111f03180f160d0e031f030a0617141e131c1816081001",
+         "data": {
+          "timestamp": "0x1a28887b2e8",
+          "payment_hash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf",
+          "attrs": [
+           {
+            "description": "Vouch · Ghost delivery demo — 20s window, never shipped · sal_c52ffe7338f6"
+           },
+           {
+            "expiry_time": "0x93a80"
+           },
+           {
+            "final_htlc_minimum_expiry_delta": "0x927c00"
+           },
+           {
+            "hash_algorithm": "sha256"
+           },
+           {
+            "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+           }
+          ]
+         }
+        },
+        "status": "Cancelled"
+       }
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:24.729Z",
+      "node": "payee",
+      "method": "get_invoice(after cancel)",
+      "params": {
+       "payment_hash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf"
+      },
+      "result": {
+       "status": "Cancelled"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:24.786Z",
+      "node": "payer",
+      "method": "get_payment(after cancel)",
+      "params": {
+       "payment_hash": "0x5c9d6825118cd48c494215c474ccb71280e9b498fcbb2f213c2620d608577ebf"
+      },
+      "result": {
+       "status": "Failed",
+       "failed_error": "InvoiceCancelled"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:24.874Z",
+      "node": "payee",
+      "method": "send_payment(keysend bond)",
+      "params": {
+       "target_pubkey": "0371a8e875ccb1e37fe3f0d038e4bb2480aa199ad5ba03246fca4a0181b9634392",
+       "amount": "0x5b8d80",
+       "keysend": true,
+       "reason": "ghost_delivery"
+      },
+      "result": {
+       "payment_hash": "0x735b57c35383d78bdcf9454b2c69490785873ab05380a8db8b688ae150e1ca00",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:25.015Z",
+      "node": "payee",
+      "method": "get_payment(bond)",
+      "params": {
+       "payment_hash": "0x735b57c35383d78bdcf9454b2c69490785873ab05380a8db8b688ae150e1ca00"
+      },
+      "result": {
+       "status": "Success",
+       "fee": "0x0",
+       "failed_error": null
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T09:42:04.261Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T09:42:04.270Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T09:42:04.422Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 60000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 60000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "cancelled by expiry (ghost delivery)",
+      "at": "2026-12-18T09:42:24.857Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "bond slashed (ghost delivery)",
+      "at": "2026-12-18T09:42:25.141Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27258000000,
+       "remote_balance": 12742000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12742000000,
+       "remote_balance": 27258000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 147.9,
+    "deadlineToCancelStartMs": 304,
+    "cancelRpcMs": 2.1,
+    "cancelToCancelledMs": 2.9,
+    "cancelToFailedMs": 57,
+    "keysendRpcMs": 15.5,
+    "bondPollMs": 140.2,
+    "slashMs": 282.5,
+    "deadlineToBondSlashedMs": 722
+   },
+   "refundMechanism": "cancel_invoice",
+   "statusLabel": "Refunded · bond paid",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_c52ffe7338f6",
+    "seller": "#/sale/sal_c52ffe7338f6/seller",
+    "handoverQr": "#/sale/sal_c52ffe7338f6?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": true
+   }
+  },
+  {
+   "id": "sal_e0bff903033d",
+   "seq": 5,
+   "title": "Buyer cancelled before meetup — demo",
+   "description": "Buyer changed their mind before the handover; hold cancelled, no slash.",
+   "category": "Other",
+   "mode": "meetup",
+   "priceUsd": 90,
+   "priceFibt": 0.9,
+   "bond": {
+    "usd": 9,
+    "fibt": 0.09,
+    "status": "active",
+    "slash": null,
+    "attempts": 0
+   },
+   "seller": {
+    "name": "Vouch testnet demo seller",
+    "handle": "vouch_demo",
+    "city": "Lagos, Nigeria",
+    "initials": "VT",
+    "color": "#8a3b2d"
+   },
+   "buyer": {
+    "name": "Vouch testnet demo buyer"
+   },
+   "status": "cancelled",
+   "createdAt": 1797586924024,
+   "paymentHash": "0xfd221f11328baec9d186858397a607aa3af5a7da47b646736b4fa17870f570c8",
+   "invoiceAddress": "fibt900000001plqrlszrrjkgfw0pnm6vh98mgp3kvkxpxj9gcfxz99wrvuk67xtufr45u3znteajgxg3ex7ep0dsgga3trsp27p7c8t7g8tr4vl9vrqjggnvptrmmgn5rk5r2q9gle8vjgsy86l3wfuucadv4kcjahrs749vw7c2k00uv33edy3ht8y6qnnqnvffsa4ndlpjx44g4zk2hgnxc7al0fsudz2d3ntwtfmr2wl3x645sns5neyvrxmw0kw0plexe9ly7ged4cgdc3n58w0apmv3pfklpvrez9vnezcwygeurjpmv2mmjusaaxsup43hq75t7uf5qqpth7hahqx7y29zkeedurxnmj36vuz0fctl3yj8zrt9cqamsamsrag0m4tn5x9ccj6jxyn75s2nf860qtl9tkh9tct8r42h6suxgnxcp3r5vtm",
+   "invoiceStatus": "Cancelled",
+   "invoiceFinalStatus": "Cancelled",
+   "deliveryWindowSeconds": 900,
+   "finalExpiryDeltaMs": 9600000,
+   "deadlineAt": 1797587824096,
+   "heldAt": 1797586924096,
+   "shippedAt": null,
+   "settledAt": null,
+   "cancelledAt": 1797586924109,
+   "failedAt": null,
+   "cancelReason": "buyer_cancelled",
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0xfd221f11328baec9d186858397a607aa3af5a7da47b646736b4fa17870f570c8",
+    "status": "Failed",
+    "startedAt": "2026-12-18T09:42:04.042Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "failedError": "InvoiceCancelled"
+   },
+   "shipment": null,
+   "shipmentProof": null,
+   "revealedPreimage": null,
+   "paymentFinalChecked": false,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T09:42:04.024Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_e0bff903033d",
+       "title": "Buyer cancelled before meetup — demo",
+       "priceUsd": 90,
+       "priceFibt": 0.9,
+       "mode": "meetup",
+       "deliveryWindowSeconds": 900,
+       "finalExpiryDeltaMs": 9600000,
+       "bondUsd": 9,
+       "bondFibt": 0.09
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:04.032Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x55d4a80",
+       "currency": "Fibt",
+       "description": "Vouch · Buyer cancelled before meetup — demo · sal_e0bff903033d",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0x927c00",
+       "payment_hash": "0xfd221f11328baec9d186858397a607aa3af5a7da47b646736b4fa17870f570c8",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0xfd221f11328baec9d186858397a607aa3af5a7da47b646736b4fa17870f570c8",
+       "invoice_address_prefix": "fibt900000001plqrlszrrjkgfw0pnm6vh98…",
+       "attrs": [
+        {
+         "description": "Vouch · Buyer cancelled before meetup — demo · sal_e0bff903033d"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:04.042Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt900000001plqrlszrrjkgfw0pnm6vh98…"
+      },
+      "result": {
+       "payment_hash": "0xfd221f11328baec9d186858397a607aa3af5a7da47b646736b4fa17870f570c8",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:04.096Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0xfd221f11328baec9d186858397a607aa3af5a7da47b646736b4fa17870f570c8"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:04.109Z",
+      "node": "payee",
+      "method": "cancel_invoice(buyer)",
+      "params": {
+       "payment_hash": "0xfd221f11328baec9d186858397a607aa3af5a7da47b646736b4fa17870f570c8"
+      },
+      "result": {
+       "ok": true,
+       "status": "Cancelled"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:04.251Z",
+      "node": "payer",
+      "method": "get_payment(after cancel)",
+      "params": {
+       "payment_hash": "0xfd221f11328baec9d186858397a607aa3af5a7da47b646736b4fa17870f570c8"
+      },
+      "result": {
+       "status": "Failed",
+       "failed_error": "InvoiceCancelled"
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T09:42:04.027Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T09:42:04.034Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T09:42:04.098Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 90000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 90000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "cancelled by buyer — funds returned, no bond slash",
+      "at": "2026-12-18T09:42:04.254Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 60.1,
+    "cancelRpcMs": 1.6,
+    "cancelHandlerMs": 147.5
+   },
+   "statusLabel": "Cancelled",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_e0bff903033d",
+    "seller": "#/sale/sal_e0bff903033d/seller",
+    "handoverQr": "#/sale/sal_e0bff903033d?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": false
+   }
+  },
+  {
+   "id": "sal_5c269ef8423f",
+   "seq": 4,
+   "title": "Nike Air Force 1 ’07 — UK 9",
+   "description": "Worn twice, original box and receipt included.",
+   "category": "Fashion",
+   "mode": "shipped",
+   "priceUsd": 85,
+   "priceFibt": 0.85,
+   "bond": {
+    "usd": 9,
+    "fibt": 0.09,
+    "status": "active",
+    "slash": null,
+    "attempts": 0
+   },
+   "seller": {
+    "name": "Kelechi Umeh",
+    "handle": "kelechi_kicks",
+    "city": "Abuja, Nigeria",
+    "initials": "KU",
+    "color": "#3d4f1f"
+   },
+   "buyer": {
+    "name": "Sade"
+   },
+   "status": "settled",
+   "createdAt": 1797586923434,
+   "paymentHash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978",
+   "invoiceAddress": "fibt850000001p7y80zr6unjgfw0pnm6vkmdskyquauy8cznqgdsuk27kzzvpecq8gmzm5fmh00wumncllhc8vunvmgu0vrxdfv7ml56pad73mtez7ylapl360wc3427vgghp9yxvppx3z38yynnyelakm3s6890vpn4ql25et87z655jqlh707vrhgs7w9ttz00w95k8v9fl7fca2ye55u5lu8a9k38hq7aa948jqzjdm5ggxmr4mpcvwmk5xtf2u45prm4td932c9a9yuxj22x66v4hxfcc3pgu4sl6j392kvz7xm3298pzvp09h9we8h2lj2eu8fsqhezgjjvn3j8hmczlqjnezkca93r55snkgsn7el076uaukyq2yf4zkdd39nk7qkgww6jf089r9ta4mdpnecx3n3z9qds54zxzx29ag5qp0v6g8z",
+   "invoiceStatus": "Paid",
+   "invoiceFinalStatus": "Paid",
+   "deliveryWindowSeconds": 172800,
+   "finalExpiryDeltaMs": 173400000,
+   "deadlineAt": 1797759723595,
+   "heldAt": 1797586923595,
+   "shippedAt": 1797586923609,
+   "settledAt": 1797586923616,
+   "cancelledAt": null,
+   "failedAt": null,
+   "cancelReason": null,
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978",
+    "status": "Success",
+    "startedAt": "2026-12-18T09:42:03.454Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "preimage": "0xf0dc3fa6bc1338ebe5ef41655ccaec2fbf2e138d13a3a77771da54151c8ec57a",
+    "feeShannons": 0
+   },
+   "shipment": {
+    "courier": "GIG Logistics",
+    "tracking": "GIG-88421973-NG",
+    "note": "Dropped at GIG Logistics Wuse 2, Abuja",
+    "shippedAt": "2026-12-18T09:42:03.608Z"
+   },
+   "shipmentProof": {
+    "alg": "ECDSA-P256-SHA256",
+    "payload": "vouch-market:shipment-proof:v1|sal_5c269ef8423f|0xf055b81ba1f7703f674a69fd21e3918652cd203b8fa72a59216d874f2bb47f55|2026-12-18T09:42:03.608Z",
+    "signature": "aPVIxn/NhkchMP1g+06U9sr8Oe1OrJGkJPzoXVu1l2ZDaFeME/hkej8FEGelRSgeqB0TZb3TucJv8fBEcmC5LA==",
+    "publicKeySpkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExN8MDklHmKsM5yKsBcs7aZbF4a3aJlGob9jMSM2ibzi2LrmDYIZ37j1O08ySzlbxL8CvtyYDCE3XMS6Q8psFkg==",
+    "dataHash": "0xf055b81ba1f7703f674a69fd21e3918652cd203b8fa72a59216d874f2bb47f55",
+    "data": {
+     "courier": "GIG Logistics",
+     "tracking": "GIG-88421973-NG",
+     "note": "Dropped at GIG Logistics Wuse 2, Abuja",
+     "shippedAt": "2026-12-18T09:42:03.608Z"
+    },
+    "at": "2026-12-18T09:42:03.608Z"
+   },
+   "revealedPreimage": "0xf0dc3fa6bc1338ebe5ef41655ccaec2fbf2e138d13a3a77771da54151c8ec57a",
+   "paymentFinalChecked": true,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T09:42:03.435Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_5c269ef8423f",
+       "title": "Nike Air Force 1 ’07 — UK 9",
+       "priceUsd": 85,
+       "priceFibt": 0.85,
+       "mode": "shipped",
+       "deliveryWindowSeconds": 172800,
+       "finalExpiryDeltaMs": 173400000,
+       "bondUsd": 9,
+       "bondFibt": 0.09
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.442Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x510ff40",
+       "currency": "Fibt",
+       "description": "Vouch · Nike Air Force 1 ’07 — UK 9 · sal_5c269ef8423f",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0xa55dfc0",
+       "payment_hash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978",
+       "invoice_address_prefix": "fibt850000001p7y80zr6unjgfw0pnm6vkmd…",
+       "attrs": [
+        {
+         "description": "Vouch · Nike Air Force 1 ’07 — UK 9 · sal_5c269ef8423f"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0xa55dfc0"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.454Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt850000001p7y80zr6unjgfw0pnm6vkmd…"
+      },
+      "result": {
+       "payment_hash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.595Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.609Z",
+      "node": "gateway",
+      "method": "sign_shipment_proof",
+      "params": {
+       "saleId": "sal_5c269ef8423f",
+       "courier": "GIG Logistics",
+       "tracking": "GIG-88421973-NG",
+       "dataHash": "0xf055b81ba1f7703f674a69fd21e3918652cd203b8fa72a59216d874f2bb47f55",
+       "at": "2026-12-18T09:42:03.608Z"
+      },
+      "result": {
+       "signature_prefix": "aPVIxn/NhkchMP1g+06U9sr8…",
+       "alg": "ECDSA-P256-SHA256"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.616Z",
+      "node": "payee",
+      "method": "settle_invoice",
+      "params": {
+       "payment_hash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978",
+       "payment_preimage": "0xf0dc3fa6bc1338ebe5ef41655ccaec2fbf2e138d13a3a77771da54151c8ec57a"
+      },
+      "result": {
+       "ok": true,
+       "result": {}
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.675Z",
+      "node": "payee",
+      "method": "get_invoice(settled)",
+      "params": {
+       "payment_hash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978"
+      },
+      "result": {
+       "status": "Paid"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.675Z",
+      "node": "payer",
+      "method": "get_payment(settled)",
+      "params": {
+       "payment_hash": "0x6137064ec7b90854370745fc8e2ea3c8a1e6754c7e6fc48257a5d39eb762d978"
+      },
+      "result": {
+       "status": "Success",
+       "preimage": "0xf0dc3fa6bc1338ebe5ef41655ccaec2fbf2e138d13a3a77771da54151c8ec57a"
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T09:42:03.438Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27179000000,
+       "remote_balance": 12821000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12821000000,
+       "remote_balance": 27179000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T09:42:03.445Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27179000000,
+       "remote_balance": 12821000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12821000000,
+       "remote_balance": 27179000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T09:42:03.598Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27179000000,
+       "remote_balance": 12821000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 85000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12821000000,
+       "remote_balance": 27179000000,
+       "offered_tlc_balance": 85000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "settled (Paid — seller paid on buyer confirmation)",
+      "at": "2026-12-18T09:42:03.677Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27264000000,
+       "remote_balance": 12736000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12736000000,
+       "remote_balance": 27264000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 147.9,
+    "settleRpcMs": 1.7,
+    "confirmHandlerMs": 1.8,
+    "paymentFinalAt": 1797586923677,
+    "finalizeMs": 59.8
+   },
+   "statusLabel": "Paid · completed",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_5c269ef8423f",
+    "seller": "#/sale/sal_5c269ef8423f/seller",
+    "handoverQr": "#/sale/sal_5c269ef8423f?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": false
+   }
+  },
+  {
+   "id": "sal_3e37c2c347a2",
+   "seq": 3,
+   "title": "iPhone 13 128GB — Midnight",
+   "description": "Unlocked, 91% battery health, minor scuff on frame. Meet at Computer Village.",
+   "category": "Electronics",
+   "mode": "meetup",
+   "priceUsd": 450,
+   "priceFibt": 4.5,
+   "bond": {
+    "usd": 45,
+    "fibt": 0.45,
+    "status": "active",
+    "slash": null,
+    "attempts": 0
+   },
+   "seller": {
+    "name": "Ngozi Okafor",
+    "handle": "ngozi_phones",
+    "city": "Lagos, Nigeria",
+    "initials": "NO",
+    "color": "#5b1f47"
+   },
+   "buyer": {
+    "name": "Femi"
+   },
+   "status": "settled",
+   "createdAt": 1797586922847,
+   "paymentHash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158",
+   "invoiceAddress": "fibt4500000001pacg7uyjen7gfw0pmm6vkjrrmpzlx4ngp28sk0y2el0e9shsc88c57mh35fzwkk75l0ywudravmnvy2gc9k9zdjast04fc0dustre739rahsnxdua60pese8gcal5jgwapzplp384x3zwr8kkr6kv9rm8t9em776uey2n72h8k6q5z5w2q7kxz8r09dmthrn0rj67p8e3j2r7r8t72rt2du4vc7pc5wjlqdv0euke5ddcaylntv29r5dqxawp42ma58dylmn4fagywa23pd5ur0083l49mz99f9c0wn8q22l3ezll0waqj0qsxdwrt8j7xmet55ggjgm8xw3m9pm2q28dlnz29rjexnwg00usmhyrwg7erlf3kat7hzpcj4hwd80lup45tt02zxztd58yl9tpjfqkxgpxdln08",
+   "invoiceStatus": "Paid",
+   "invoiceFinalStatus": "Paid",
+   "deliveryWindowSeconds": 14400,
+   "finalExpiryDeltaMs": 15000000,
+   "deadlineAt": 1797601323013,
+   "heldAt": 1797586923013,
+   "shippedAt": null,
+   "settledAt": 1797586923027,
+   "cancelledAt": null,
+   "failedAt": null,
+   "cancelReason": null,
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158",
+    "status": "Success",
+    "startedAt": "2026-12-18T09:42:02.871Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "preimage": "0x0d523fb785e801838aeb751082f93a9ac699b2f3d0a1c56fafa3f2247abc8671",
+    "feeShannons": 0
+   },
+   "shipment": null,
+   "shipmentProof": null,
+   "revealedPreimage": "0x0d523fb785e801838aeb751082f93a9ac699b2f3d0a1c56fafa3f2247abc8671",
+   "paymentFinalChecked": true,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T09:42:02.847Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_3e37c2c347a2",
+       "title": "iPhone 13 128GB — Midnight",
+       "priceUsd": 450,
+       "priceFibt": 4.5,
+       "mode": "meetup",
+       "deliveryWindowSeconds": 14400,
+       "finalExpiryDeltaMs": 15000000,
+       "bondUsd": 45,
+       "bondFibt": 0.45
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.856Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x1ad27480",
+       "currency": "Fibt",
+       "description": "Vouch · iPhone 13 128GB — Midnight · sal_3e37c2c347a2",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0xe4e1c0",
+       "payment_hash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158",
+       "invoice_address_prefix": "fibt4500000001pacg7uyjen7gfw0pmm6vkj…",
+       "attrs": [
+        {
+         "description": "Vouch · iPhone 13 128GB — Midnight · sal_3e37c2c347a2"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0xe4e1c0"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.871Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt4500000001pacg7uyjen7gfw0pmm6vkj…"
+      },
+      "result": {
+       "payment_hash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.013Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.027Z",
+      "node": "payee",
+      "method": "settle_invoice",
+      "params": {
+       "payment_hash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158",
+       "payment_preimage": "0x0d523fb785e801838aeb751082f93a9ac699b2f3d0a1c56fafa3f2247abc8671"
+      },
+      "result": {
+       "ok": true,
+       "result": {}
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.083Z",
+      "node": "payee",
+      "method": "get_invoice(settled)",
+      "params": {
+       "payment_hash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158"
+      },
+      "result": {
+       "status": "Paid"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:03.083Z",
+      "node": "payer",
+      "method": "get_payment(settled)",
+      "params": {
+       "payment_hash": "0x1665c707d5a470e20fae8b93fd65800d498e528d276d7c8c0ad366ae0b26f158"
+      },
+      "result": {
+       "status": "Success",
+       "preimage": "0x0d523fb785e801838aeb751082f93a9ac699b2f3d0a1c56fafa3f2247abc8671"
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T09:42:02.850Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26729000000,
+       "remote_balance": 13271000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13271000000,
+       "remote_balance": 26729000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T09:42:02.858Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26729000000,
+       "remote_balance": 13271000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13271000000,
+       "remote_balance": 26729000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T09:42:03.015Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26729000000,
+       "remote_balance": 13271000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 450000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13271000000,
+       "remote_balance": 26729000000,
+       "offered_tlc_balance": 450000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "settled (Paid — seller paid on buyer confirmation)",
+      "at": "2026-12-18T09:42:03.086Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 27179000000,
+       "remote_balance": 12821000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 12821000000,
+       "remote_balance": 27179000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 151.8,
+    "settleRpcMs": 1.5,
+    "confirmHandlerMs": 1.6,
+    "paymentFinalAt": 1797586923086,
+    "finalizeMs": 59
+   },
+   "statusLabel": "Paid · completed",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_3e37c2c347a2",
+    "seller": "#/sale/sal_3e37c2c347a2/seller",
+    "handoverQr": "#/sale/sal_3e37c2c347a2?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": false
+   }
+  },
+  {
+   "id": "sal_c077a2197197",
+   "seq": 2,
+   "title": "Sony WH-1000XM5 headphones",
+   "description": "Brand new, sealed — DHL Express with tracking.",
+   "category": "Electronics",
+   "mode": "shipped",
+   "priceUsd": 200,
+   "priceFibt": 2,
+   "bond": {
+    "usd": 20,
+    "fibt": 0.2,
+    "status": "active",
+    "slash": null,
+    "attempts": 0
+   },
+   "seller": {
+    "name": "Ade Balogun",
+    "handle": "ade_sneakers",
+    "city": "Lagos, Nigeria",
+    "initials": "AB",
+    "color": "#394f8a"
+   },
+   "buyer": {
+    "name": "Chidi"
+   },
+   "status": "settled",
+   "createdAt": 1797586922247,
+   "paymentHash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353",
+   "invoiceAddress": "fibt2000000001pasf7c9zh5xgfw0pnm6vkxep3vvvec3wp28t3v97wk7f6nrqdwttxnyl6nan4zpr7y7q8zfqtgt80hg4m3ty6ltqz6f87a2xu6zuvzwmpav4cql49g7n74suad8eqppd3t9j556nd3yy94acswh8edxvu6n7l9srq67u7624urxcgp7ym22fyur283sljacj3je5knx405js60cf352yphureykxjxg2rfv54k7xtse0tmjxk57h6tjlge9peph0w9rgk2ctc8c5l6lj39juaw7v0qagfms786lvk4cfs7hqq5jkshjygq29dxye3gw78qjn5dgzrddfdlt2lw3hsfs6s4j99pps2d9s5jg9dh2tqtndzslla43m4fn9j0wtqz839sl98je3ctznxcsa0susx6jqgp39zgsa",
+   "invoiceStatus": "Paid",
+   "invoiceFinalStatus": "Paid",
+   "deliveryWindowSeconds": 172800,
+   "finalExpiryDeltaMs": 173400000,
+   "deadlineAt": 1797759722412,
+   "heldAt": 1797586922412,
+   "shippedAt": 1797586922428,
+   "settledAt": 1797586922437,
+   "cancelledAt": null,
+   "failedAt": null,
+   "cancelReason": null,
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353",
+    "status": "Success",
+    "startedAt": "2026-12-18T09:42:02.273Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "preimage": "0xc46a127513eae6a96385c3c3cd519cb432d5981315865a7bf596f6eb9ede900b",
+    "feeShannons": 0
+   },
+   "shipment": {
+    "courier": "DHL Express",
+    "tracking": "JD0146000034891234",
+    "note": "Handed to courier in original box, sealed",
+    "shippedAt": "2026-12-18T09:42:02.427Z"
+   },
+   "shipmentProof": {
+    "alg": "ECDSA-P256-SHA256",
+    "payload": "vouch-market:shipment-proof:v1|sal_c077a2197197|0xed356f0002b7dfc50ed9cd00c3226a3ffed6d0eb986ac3e5901442a9399cda71|2026-12-18T09:42:02.427Z",
+    "signature": "w1XmLxF4yTbK/VX4raF3ic6Z0H5VuS1afp9f5MV1Bu3ys/YS4qoD5eQTvV3YUdzTTf2+sqi5KysqS4koqoKLDw==",
+    "publicKeySpkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExN8MDklHmKsM5yKsBcs7aZbF4a3aJlGob9jMSM2ibzi2LrmDYIZ37j1O08ySzlbxL8CvtyYDCE3XMS6Q8psFkg==",
+    "dataHash": "0xed356f0002b7dfc50ed9cd00c3226a3ffed6d0eb986ac3e5901442a9399cda71",
+    "data": {
+     "courier": "DHL Express",
+     "tracking": "JD0146000034891234",
+     "note": "Handed to courier in original box, sealed",
+     "shippedAt": "2026-12-18T09:42:02.427Z"
+    },
+    "at": "2026-12-18T09:42:02.427Z"
+   },
+   "revealedPreimage": "0xc46a127513eae6a96385c3c3cd519cb432d5981315865a7bf596f6eb9ede900b",
+   "paymentFinalChecked": true,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T09:42:02.247Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_c077a2197197",
+       "title": "Sony WH-1000XM5 headphones",
+       "priceUsd": 200,
+       "priceFibt": 2,
+       "mode": "shipped",
+       "deliveryWindowSeconds": 172800,
+       "finalExpiryDeltaMs": 173400000,
+       "bondUsd": 20,
+       "bondFibt": 0.2
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.255Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0xbebc200",
+       "currency": "Fibt",
+       "description": "Vouch · Sony WH-1000XM5 headphones · sal_c077a2197197",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0xa55dfc0",
+       "payment_hash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353",
+       "invoice_address_prefix": "fibt2000000001pasf7c9zh5xgfw0pnm6vkx…",
+       "attrs": [
+        {
+         "description": "Vouch · Sony WH-1000XM5 headphones · sal_c077a2197197"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0xa55dfc0"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.273Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt2000000001pasf7c9zh5xgfw0pnm6vkx…"
+      },
+      "result": {
+       "payment_hash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.412Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.428Z",
+      "node": "gateway",
+      "method": "sign_shipment_proof",
+      "params": {
+       "saleId": "sal_c077a2197197",
+       "courier": "DHL Express",
+       "tracking": "JD0146000034891234",
+       "dataHash": "0xed356f0002b7dfc50ed9cd00c3226a3ffed6d0eb986ac3e5901442a9399cda71",
+       "at": "2026-12-18T09:42:02.427Z"
+      },
+      "result": {
+       "signature_prefix": "w1XmLxF4yTbK/VX4raF3ic6Z…",
+       "alg": "ECDSA-P256-SHA256"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.437Z",
+      "node": "payee",
+      "method": "settle_invoice",
+      "params": {
+       "payment_hash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353",
+       "payment_preimage": "0xc46a127513eae6a96385c3c3cd519cb432d5981315865a7bf596f6eb9ede900b"
+      },
+      "result": {
+       "ok": true,
+       "result": {}
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.583Z",
+      "node": "payee",
+      "method": "get_invoice(settled)",
+      "params": {
+       "payment_hash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353"
+      },
+      "result": {
+       "status": "Paid"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:02.583Z",
+      "node": "payer",
+      "method": "get_payment(settled)",
+      "params": {
+       "payment_hash": "0xed12f8915bfdcac22dc27fb9f152b006ff8c5dfd1be717338f882ca91f175353"
+      },
+      "result": {
+       "status": "Success",
+       "preimage": "0xc46a127513eae6a96385c3c3cd519cb432d5981315865a7bf596f6eb9ede900b"
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T09:42:02.250Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26529000000,
+       "remote_balance": 13471000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13471000000,
+       "remote_balance": 26529000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T09:42:02.259Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26529000000,
+       "remote_balance": 13471000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13471000000,
+       "remote_balance": 26529000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T09:42:02.414Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26529000000,
+       "remote_balance": 13471000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 200000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13471000000,
+       "remote_balance": 26529000000,
+       "offered_tlc_balance": 200000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "settled (Paid — seller paid on buyer confirmation)",
+      "at": "2026-12-18T09:42:02.586Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26729000000,
+       "remote_balance": 13271000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13271000000,
+       "remote_balance": 26729000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 149.6,
+    "settleRpcMs": 1.7,
+    "confirmHandlerMs": 1.7,
+    "paymentFinalAt": 1797586922586,
+    "finalizeMs": 147.9
+   },
+   "statusLabel": "Paid · completed",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_c077a2197197",
+    "seller": "#/sale/sal_c077a2197197/seller",
+    "handoverQr": "#/sale/sal_c077a2197197?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": false
+   }
+  },
+  {
+   "id": "sal_7ebca512512d",
+   "seq": 1,
+   "title": "AirPods Pro (2nd gen) — boxed, sealed",
+   "description": "Bought last month, sealed box. Pickup at Ikeja City Mall or Yaba.",
+   "category": "Electronics",
+   "mode": "meetup",
+   "priceUsd": 120,
+   "priceFibt": 1.2,
+   "bond": {
+    "usd": 12,
+    "fibt": 0.12,
+    "status": "active",
+    "slash": null,
+    "attempts": 0
+   },
+   "seller": {
+    "name": "Ade Balogun",
+    "handle": "ade_sneakers",
+    "city": "Lagos, Nigeria",
+    "initials": "AB",
+    "color": "#7a3b1d"
+   },
+   "buyer": {
+    "name": "Tunde"
+   },
+   "status": "settled",
+   "createdAt": 1797586921729,
+   "paymentHash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741",
+   "invoiceAddress": "fibt1200000001plyr0jpmyjjgfw0pnm6vk8u6dw9lj2l5p28sk0pzck53w9gwd4zn77aj78afhcfmp4sk8sxeftn7qktuxuvg9psjflng526xfr5usva6eg3guf52hunaaa068yjgf0hq6jqsyjm83xjktuc0efxjg7ma0ah32jj79z626p3wvjtee9ncc7jjq637c0r44jeqdflnpzevtaeazf3ue7tgf08hwdlcqsukpuaw3um4h2dzmlpae6h4q3gamp37zkx5lngdehdmj3sh893f7tmau3ca5hvqgc6jrcyjann0px9udlkwn78fmhmhc9q6jdlccuxfqq3dvmuar2mhjjrqhxfpgerhu73nnd9tlq3zhsrqh7ym9qqlvldryjwzlnvxsx6uta6822v00q0u4cq5ac77hasde4wuqdj3wkpx3ey8gpuhh9p7",
+   "invoiceStatus": "Paid",
+   "invoiceFinalStatus": "Paid",
+   "deliveryWindowSeconds": 7200,
+   "finalExpiryDeltaMs": 9600000,
+   "deadlineAt": 1797594121822,
+   "heldAt": 1797586921822,
+   "shippedAt": null,
+   "settledAt": 1797586921837,
+   "cancelledAt": null,
+   "failedAt": null,
+   "cancelReason": null,
+   "payment": {
+    "demoWallet": true,
+    "paymentHash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741",
+    "status": "Success",
+    "startedAt": "2026-12-18T09:42:01.768Z",
+    "label": "testnet demo wallet (operator-funded node)",
+    "preimage": "0x0f6ed28e6718fb807bf636242d59468b1d082fa591418343c5db52030c104899",
+    "feeShannons": 0
+   },
+   "shipment": null,
+   "shipmentProof": null,
+   "revealedPreimage": "0x0f6ed28e6718fb807bf636242d59468b1d082fa591418343c5db52030c104899",
+   "paymentFinalChecked": true,
+   "disputedAt": null,
+   "disputeNote": null,
+   "evidence": {
+    "rpc": [
+     {
+      "at": "2026-12-18T09:42:01.729Z",
+      "node": "gateway",
+      "method": "sale_created",
+      "params": {
+       "saleId": "sal_7ebca512512d",
+       "title": "AirPods Pro (2nd gen) — boxed, sealed",
+       "priceUsd": 120,
+       "priceFibt": 1.2,
+       "mode": "meetup",
+       "deliveryWindowSeconds": 7200,
+       "finalExpiryDeltaMs": 9600000,
+       "bondUsd": 12,
+       "bondFibt": 0.12
+      },
+      "result": {
+       "status": "awaiting_buyer"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:01.752Z",
+      "node": "payee",
+      "method": "new_invoice(hold)",
+      "params": {
+       "amount": "0x7270e00",
+       "currency": "Fibt",
+       "description": "Vouch · AirPods Pro (2nd gen) — boxed, sealed · sal_7ebca512512d",
+       "expiry": "0x93a80",
+       "final_expiry_delta": "0x927c00",
+       "payment_hash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741",
+       "hash_algorithm": "sha256"
+      },
+      "result": {
+       "payment_hash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741",
+       "invoice_address_prefix": "fibt1200000001plyr0jpmyjjgfw0pnm6vk8…",
+       "attrs": [
+        {
+         "description": "Vouch · AirPods Pro (2nd gen) — boxed, sealed · sal_7ebca512512d"
+        },
+        {
+         "expiry_time": "0x93a80"
+        },
+        {
+         "final_htlc_minimum_expiry_delta": "0x927c00"
+        },
+        {
+         "hash_algorithm": "sha256"
+        },
+        {
+         "payee_public_key": "03ffecf86b900d6e2f04a43321d3d993463e0c18bc8d7f5be6ade7d079a4a98d53"
+        }
+       ]
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:01.768Z",
+      "node": "payer",
+      "method": "send_payment(invoice)",
+      "params": {
+       "invoice_prefix": "fibt1200000001plyr0jpmyjjgfw0pnm6vk8…"
+      },
+      "result": {
+       "payment_hash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741",
+       "status": "Created"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:01.822Z",
+      "node": "payee",
+      "method": "get_invoice(polled)",
+      "params": {
+       "payment_hash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741"
+      },
+      "result": {
+       "status": "Received"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:01.837Z",
+      "node": "payee",
+      "method": "settle_invoice",
+      "params": {
+       "payment_hash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741",
+       "payment_preimage": "0x0f6ed28e6718fb807bf636242d59468b1d082fa591418343c5db52030c104899"
+      },
+      "result": {
+       "ok": true,
+       "result": {}
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:01.894Z",
+      "node": "payee",
+      "method": "get_invoice(settled)",
+      "params": {
+       "payment_hash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741"
+      },
+      "result": {
+       "status": "Paid"
+      }
+     },
+     {
+      "at": "2026-12-18T09:42:01.894Z",
+      "node": "payer",
+      "method": "get_payment(settled)",
+      "params": {
+       "payment_hash": "0x7a4f7cbc523b17f1ec8d85ae33f15f188fbdafdefa8f53ee29cf2192009ff741"
+      },
+      "result": {
+       "status": "Success",
+       "preimage": "0x0f6ed28e6718fb807bf636242d59468b1d082fa591418343c5db52030c104899"
+      }
+     }
+    ],
+    "balances": [
+     {
+      "label": "sale created (waiting for buyer)",
+      "at": "2026-12-18T09:42:01.735Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26409000000,
+       "remote_balance": 13591000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13591000000,
+       "remote_balance": 26409000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "buyer accepted — hold invoice Open",
+      "at": "2026-12-18T09:42:01.755Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26409000000,
+       "remote_balance": 13591000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13591000000,
+       "remote_balance": 26409000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "held (Received — funds locked in buyer channel)",
+      "at": "2026-12-18T09:42:01.824Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26409000000,
+       "remote_balance": 13591000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 120000000,
+       "pending_tlcs": 1
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13591000000,
+       "remote_balance": 26409000000,
+       "offered_tlc_balance": 120000000,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 1
+      }
+     },
+     {
+      "label": "settled (Paid — seller paid on buyer confirmation)",
+      "at": "2026-12-18T09:42:01.897Z",
+      "payee": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 26529000000,
+       "remote_balance": 13471000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      },
+      "payer": {
+       "channel_id": "0x430f748e477bc5ce3f00d634ada15201007d37ebfdfd8ef942253543e6eef12f",
+       "channel_outpoint": "0xb04f39a843bbc7eb8f9917ce9f0cb669d459cea1ac7e6314c83bc0f4468b28c800000000",
+       "state": "ChannelReady",
+       "is_public": true,
+       "enabled": true,
+       "local_balance": 13471000000,
+       "remote_balance": 26529000000,
+       "offered_tlc_balance": 0,
+       "received_tlc_balance": 0,
+       "pending_tlcs": 0
+      }
+     }
+    ]
+   },
+   "errors": [],
+   "timings": {
+    "payDemoMs": 62.1,
+    "settleRpcMs": 1.3,
+    "confirmHandlerMs": 1.4,
+    "paymentFinalAt": 1797586921897,
+    "finalizeMs": 59.2
+   },
+   "statusLabel": "Paid · completed",
+   "notional": {
+    "usdPerFibt": 100,
+    "currency": "Fibt"
+   },
+   "deadlineRemainingMs": null,
+   "links": {
+    "buyer": "#/sale/sal_7ebca512512d",
+    "seller": "#/sale/sal_7ebca512512d/seller",
+    "handoverQr": "#/sale/sal_7ebca512512d?handover=1"
+   },
+   "computed": {
+    "canAccept": false,
+    "canPay": false,
+    "canShip": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canDispute": false,
+    "canSettle": false,
+    "bondSlashed": false
+   }
+  }
+ ]
+}
