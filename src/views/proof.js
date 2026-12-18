@@ -101,6 +101,9 @@ export async function renderProof(root) {
   const ch = proof.channel;
   const proto = proof.protocol || {};
   const t = proof.timings || {};
+  const proofSales = proof.sales || [];
+  const settledExample = proofSales.find((s) => s.status === 'settled') || null;
+  const ghostExample = proofSales.find((s) => s.status === 'failed') || null;
   const fmtMs = (v) => (v == null ? '—' : (v >= 100 ? `${Math.round(v)} ms` : `${Math.round(v * 10) / 10} ms`));
   const measurements = [
     ['settle_invoice RPC', 'settleRpcMs'],
@@ -119,11 +122,32 @@ export async function renderProof(root) {
   }).join('');
   root.innerHTML = `
   <section class="wrap section">
+    <!-- proof guide -->
     <div class="page-head">
       <div class="eyebrow">LIVE PROOF · CKB PUDGE TESTNET</div>
       <h1>Every claim, checkable.</h1>
       <p>This page reads the running Vouch gateway. Each protected sale below carries its real Fiber RPC calls, hold invoice states, channel balance snapshots, signed shipment proofs, settlement preimages, cancellation evidence and keysend bond payouts. No mock rail in the product path.</p>
     </div>
+
+    <section class="proof-guide" aria-label="How to read the proof page">
+      <div class="eyebrow">30-SECOND GUIDE</div>
+      <h2>What this page proves.</h2>
+      <div class="proof-guide-grid">
+        <div><b>1 · Money is locked, not sent</b><p>After the buyer pays, the seller node reads <code>get_invoice = Received</code>. The buyer’s channel shows a held TLC; the seller’s spendable balance has not moved.</p></div>
+        <div><b>2 · Buyer releases, seller gets paid</b><p>When the buyer reveals secret <code>R</code>, the gateway calls <code>settle_invoice(H, R)</code>. Invoice becomes <code>Paid</code>, payment <code>Success</code>, and each settled sale below checks <code>SHA-256(R) = H</code> in your browser.</p></div>
+        <div><b>3 · Missed deadline refunds + bond</b><p><code>cancel_invoice(H)</code> cancels at <code>Received</code> with no reverse payment; the seller’s bond follows by real keysend. If Vouch is offline past final expiry, Fiber protocol expiry returns the funds.</p></div>
+      </div>
+      <div class="proof-guide-actions">
+        ${settledExample ? `<a class="btn btn-outline btn-sm" href="#/sale/${esc(settledExample.id)}">See a completed sale →</a>` : ''}
+        ${ghostExample ? `<a class="btn btn-outline btn-sm" href="#/sale/${esc(ghostExample.id)}">See a ghost refund + bond →</a>` : ''}
+        <form id="verify-sale-form" class="verify-sale-form" autocomplete="off">
+          <label for="verify-sale-id">Verify a sale</label>
+          <input id="verify-sale-id" placeholder="sal_…" maxlength="40" aria-label="Sale ID" />
+          <button class="btn btn-dark btn-sm" type="submit">Open</button>
+        </form>
+      </div>
+      <p class="form-fine" id="verify-sale-hint">Paste any sale ID from the cards below to open its page and receipts.</p>
+    </section>
 
     <div class="proof-console">
       <div class="console-col">
@@ -215,6 +239,18 @@ export async function renderProof(root) {
   </section>`;
   bindCopyButtons(root);
   void copyButton;
+  const verifyForm = document.getElementById('verify-sale-form');
+  verifyForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = (document.getElementById('verify-sale-id')?.value || '').trim();
+    const m = raw.match(/sal_[a-f0-9]{6,20}/);
+    const hint = document.getElementById('verify-sale-hint');
+    if (!m) {
+      if (hint) hint.textContent = 'Enter a sale ID like sal_… from one of the sale cards below.';
+      return;
+    }
+    location.hash = `#/sale/${m[0]}`;
+  });
   // Verify each published preimage against its payment hash in the browser.
   root.querySelectorAll('.hash-check').forEach(async (el) => {
     try {

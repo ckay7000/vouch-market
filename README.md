@@ -2,10 +2,10 @@
 
 **Protected payments for digital trade and commerce on social platforms.**
 
-The money stays locked until it’s in your hands. One link holds a buyer’s money in a real **CKB Fiber** hold
-invoice — not sent to the seller — until they confirm the item is in their hands; then the seller is paid
-instantly. If the seller never hands it over or ships it, the hold cancels itself and the seller’s bond pays the
-buyer.
+**The money stays locked until it’s in your hands. Seller’s bond backs the promise.** One link holds a buyer’s
+money in a real **CKB Fiber** hold invoice — not sent to the seller — until they confirm the item is in their
+hands; then the seller is paid instantly. If the seller never hands it over or ships it, the hold cancels itself
+and the seller’s bond pays the buyer.
 
 - **Live app:** https://vouch-market-rho.vercel.app
 - **Sell something protected:** https://vouch-market-rho.vercel.app/#/sell

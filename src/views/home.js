@@ -50,7 +50,8 @@ export async function renderHome(root) {
       <div class="hero-copy">
         <div class="eyebrow light-eyebrow"><span class="eyebrow-line"></span>PROTECTED PAYMENTS FOR DIGITAL TRADE &amp; COMMERCE ON SOCIAL PLATFORMS</div>
         <h1>The money stays<br>locked until it’s<br>in <em>your hands.</em></h1>
-        <p class="hero-lede light">Vouch is protected payment for digital trade and commerce on social platforms. The buyer’s money is held in a Fiber hold invoice in the paying channel before you meet or ship. They confirm the item is in their hands — you get paid instantly. Fake transfer alert? Impossible. No show? The hold is cancelled at the deadline and the seller’s bond pays the buyer.</p>
+        <p class="hero-bond-line"><b>Seller’s bond backs the promise.</b> No handover or shipment by the deadline? The hold cancels itself and their 10% bond pays you.</p>
+        <p class="hero-lede light">Vouch is protected payment for digital trade and commerce on social platforms. The buyer’s money is held in a Fiber hold invoice in the paying channel before you meet or ship, released only when you confirm the item is in your hands. Fake transfer alert? Impossible.</p>
         <div class="hero-ctas">
           <a class="btn btn-gold btn-lg" href="#/sell">Sell something protected <span aria-hidden="true">→</span></a>
           ${featured ? `<a class="btn btn-outline-light btn-lg" href="#/sale/${esc(featured.id)}">See a live protected sale</a>` : ''}
